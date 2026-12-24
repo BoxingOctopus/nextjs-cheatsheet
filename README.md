@@ -50,4 +50,9 @@ Next.js and related marks are trademarks of Vercel, Inc. or its affiliates in th
 
 [![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-[A Boxing Octopus Creative Project](https://boxingoctop.us), licensed under [CC BY-NC-SA 4.0](LICENSE). That doesn't cover the Next.js logo or the Creative Commons badge, which belong to their owners.
+[A Boxing Octopus Creative Project](https://boxingoctop.us) is licensed in two parts:
+
+- **Code samples** (the fenced code blocks in `src/content`): [MIT](LICENSE-MIT), so you can paste them into anything, paid work included.
+- **Everything else**: [CC BY-NC-SA 4.0](LICENSE).
+
+Neither covers the Next.js logo or the Creative Commons badge, which belong to their owners.

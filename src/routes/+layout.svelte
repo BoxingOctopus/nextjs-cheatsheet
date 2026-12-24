@@ -48,12 +48,13 @@
 				<p>
 					<a href="https://boxingoctop.us">A Boxing Octopus Creative Project</a>. Licensed under
 					<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.
+					<a href="https://github.com/BoxingOctopus/nextjs-cheatsheet/blob/main/LICENSE-MIT">Code samples: MIT</a>.
 				</p>
 			</div>
 			<p>Checked against Next.js {nextVersion}. The full story is in the <a href="https://nextjs.org/docs">official docs</a>.</p>
 			<p>
 				Next.js and related marks are trademarks of Vercel, Inc. or its affiliates in the US and other countries. This is an unofficial reference and isn't affiliated with
-				or endorsed by Vercel, and the license above doesn't cover their logo. And yes, it's built with SvelteKit.
+				or endorsed by Vercel, and neither license above covers their logo. And yes, it's built with SvelteKit.
 			</p>
 		</div>
 	</Footer>
