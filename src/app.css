@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@plugin 'flowbite/plugin';
+@source '../node_modules/flowbite-svelte/dist';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Strictly black and white, like the framework's own branding. The only colours on the site are
+   the three render states below, so colour always means the same thing. */
+@theme {
+	--font-sans: 'Geist Variable', system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+	--color-gray-50: #fafafa;
+	--color-gray-100: #f2f2f2;
+	--color-gray-200: #e6e6e6;
+	--color-gray-300: #d0d0d0;
+	--color-gray-400: #a1a1a1;
+	--color-gray-500: #7d7d7d;
+	--color-gray-600: #4d4d4d;
+	--color-gray-700: #2a2a2a;
+	--color-gray-800: #111111;
+	--color-gray-900: #0a0a0a;
+	--color-gray-950: #000000;
+
+	--color-primary-50: #fafafa;
+	--color-primary-100: #f2f2f2;
+	--color-primary-200: #e6e6e6;
+	--color-primary-300: #d0d0d0;
+	--color-primary-400: #a1a1a1;
+	--color-primary-500: #7d7d7d;
+	--color-primary-600: #171717;
+	--color-primary-700: #171717;
+	--color-primary-800: #000000;
+	--color-primary-900: #000000;
+}
+
+@theme inline {
+	--color-page: var(--page);
+	--color-surface: var(--surface);
+	--color-fg: var(--fg);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-static: var(--static);
+	--color-cached: var(--cached);
+	--color-dynamic: var(--dynamic);
+}
+
+:root {
+	color-scheme: light;
+	--page: #fafafa;
+	--surface: #ffffff;
+	--fg: #0a0a0a;
+	--muted: #5e5e5e;
+	--line: #e2e2e2;
+	--static: #0060df;
+	--cached: #c4116b;
+	--dynamic: #9a5600;
+	--static-bg: #e8f1ff;
+	--cached-bg: #ffeaf4;
+	--dynamic-bg: #fff2dc;
+}
+.dark {
+	color-scheme: dark;
+	--page: #000000;
+	--surface: #0a0a0a;
+	--fg: #ededed;
+	--muted: #a1a1a1;
+	--line: #262626;
+	--static: #58a6ff;
+	--cached: #ff6cb5;
+	--dynamic: #f9b43a;
+	--static-bg: #06182f;
+	--cached-bg: #2d0a1c;
+	--dynamic-bg: #281a02;
+}
+
+@layer base {
+	html { scroll-padding-top: 8.5rem; }
+	@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+	body { background: var(--page); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+	:focus-visible { outline: 2px solid var(--static); outline-offset: 2px; }
+}
+
+@layer components {
+	/* Inline code and links in text built from Markdown */
+	.prose-bits code { font-family: var(--font-mono); font-size: 0.88em; background: color-mix(in srgb, var(--fg) 7%, transparent); padding: 0.12em 0.36em; border-radius: 4px; overflow-wrap: anywhere; }
+	.prose-bits a { text-decoration: underline; text-underline-offset: 3px; }
+	.prose-bits strong { font-weight: 600; }
+
+	/* Syntax: weight and grey do the work, so the render-state colours stand out. */
+	.code { font-family: var(--font-mono); font-size: 12.75px; line-height: 1.65; tab-size: 4; color: var(--fg); }
+	.t-keyword { color: var(--muted); }
+	.t-comment { color: var(--muted); font-style: italic; }
+	.t-function { font-weight: 600; }
+	.t-string, .t-string-expression { color: color-mix(in srgb, var(--fg) 72%, var(--static)); }
+	.t-punctuation { color: color-mix(in srgb, var(--fg) 62%, transparent); }
+	.s-static { color: var(--static); font-weight: 500; }
+	.s-cached { color: var(--cached); font-weight: 500; }
+	.s-dynamic { color: var(--dynamic); font-weight: 500; }
+
+	/* Hairline frame with a registration mark on each corner */
+	.framed { position: relative; border: 1px solid var(--line); }
+	.framed::before, .framed::after {
+		content: ''; position: absolute; width: 13px; height: 13px; pointer-events: none;
+		background: linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat, linear-gradient(var(--muted), var(--muted)) center / 100% 1px no-repeat;
+	}
+	.framed::before { top: -7px; left: -7px; }
+	.framed::after { bottom: -7px; right: -7px; }
+}
+
+/* Outside the layers, because these restyle Flowbite components that set their own colours. */
+/* Render states. Dynamic is dashed too, so the difference doesn't rest on colour alone. */
+.is-static, .is-cached, .is-dynamic { border: 1px solid var(--s); background: var(--s-bg); color: var(--s); }
+.is-static { --s: var(--static); --s-bg: var(--static-bg); }
+.is-cached { --s: var(--cached); --s-bg: var(--cached-bg); }
+.is-dynamic { --s: var(--dynamic); --s-bg: var(--dynamic-bg); border-style: dashed; }
+
+.cache-range { appearance: none; height: 6px; border-radius: 3px; background: var(--line); }
+.cache-range::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--fg); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--fg); cursor: grab; }
+.cache-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--fg); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--fg); cursor: grab; }
