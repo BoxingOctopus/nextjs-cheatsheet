@@ -44,9 +44,9 @@
 	<Footer class="rounded-none border-t border-line bg-transparent p-0 shadow-none md:p-0 dark:bg-transparent">
 		<div class="prose-bits mx-auto grid max-w-[1320px] gap-2 px-4 py-8 text-[13px] text-muted sm:px-6">
 			<p>
-				A <a href="https://boxingoctop.us">Boxing Octopus Creative</a> project. Checked against Next.js {nextVersion}. The full story is in the
-				<a href="https://nextjs.org/docs">official docs</a>.
+				<a href="https://boxingoctop.us">A Boxing Octopus Creative Project</a>. © 2026 Boxing Octopus Creative.
 			</p>
+			<p>Checked against Next.js {nextVersion}. The full story is in the <a href="https://nextjs.org/docs">official docs</a>.</p>
 			<p>
 				Next.js and related marks are trademarks of Vercel, Inc. or its affiliates in the US and other countries. This is an unofficial reference and isn't affiliated with
 				or endorsed by Vercel. And yes, it's built with SvelteKit.
