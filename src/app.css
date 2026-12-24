@@ -2,9 +2,20 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 @plugin 'flowbite/plugin';
+/* The layout every cheat sheet site shares. In a layer, so Flowbite's utility classes override it. */
+@import './skeleton.css' layer(components);
 @source '../node_modules/flowbite-svelte/dist';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+	&:where([data-theme='dark'], [data-theme='dark'] *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+			@slot;
+		}
+	}
+}
 
 /* Strictly black and white, like the framework's own branding. The only colours on the site are
    the three render states below, so colour always means the same thing. */
@@ -37,23 +48,38 @@
 }
 
 @theme inline {
-	--color-page: var(--page);
+	--color-page: var(--bg);
 	--color-surface: var(--surface);
 	--color-fg: var(--fg);
 	--color-muted: var(--muted);
-	--color-line: var(--line);
+	--color-rule: var(--rule);
 	--color-static: var(--static);
 	--color-cached: var(--cached);
 	--color-dynamic: var(--dynamic);
 }
 
 :root {
+	/* Shape and type, read by skeleton.css. The colours it reads are below. */
+	--radius: 8px;
+	--h1-font: 600 clamp(34px, 5vw, 56px)/1.02 var(--font-sans);
+	--h1-track: -0.05em;
+	--h2-font: 600 28px/1.15 var(--font-sans);
+	--brand-font: 500 15px/1 var(--font-mono);
+	--focus: var(--static);
+	--accent: var(--fg);
+	--code-bg: color-mix(in srgb, var(--fg) 6%, var(--bg));
+	--slab: var(--surface);
+	--slab-fg: var(--fg);
+	/* Colour is for the render states only, so a warning differs by its icon. */
+	--warn: var(--fg);
+	--warn-bg: var(--code-bg);
+
 	color-scheme: light;
-	--page: #fafafa;
+	--bg: #fafafa;
 	--surface: #ffffff;
 	--fg: #0a0a0a;
 	--muted: #5e5e5e;
-	--line: #e2e2e2;
+	--rule: #e2e2e2;
 	--static: #0060df;
 	--cached: #c4116b;
 	--dynamic: #9a5600;
@@ -61,13 +87,29 @@
 	--cached-bg: #ffeaf4;
 	--dynamic-bg: #fff2dc;
 }
-.dark {
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--bg: #000000;
+		--surface: #0a0a0a;
+		--fg: #ededed;
+		--muted: #a1a1a1;
+		--rule: #262626;
+		--static: #58a6ff;
+		--cached: #ff6cb5;
+		--dynamic: #f9b43a;
+		--static-bg: #06182f;
+		--cached-bg: #2d0a1c;
+		--dynamic-bg: #281a02;
+	}
+}
+:root[data-theme='dark'] {
 	color-scheme: dark;
-	--page: #000000;
+	--bg: #000000;
 	--surface: #0a0a0a;
 	--fg: #ededed;
 	--muted: #a1a1a1;
-	--line: #262626;
+	--rule: #262626;
 	--static: #58a6ff;
 	--cached: #ff6cb5;
 	--dynamic: #f9b43a;
@@ -77,10 +119,8 @@
 }
 
 @layer base {
-	html { scroll-padding-top: 8.5rem; }
 	@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-	body { background: var(--page); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-	:focus-visible { outline: 2px solid var(--static); outline-offset: 2px; }
+	body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 }
 
 @layer components {
@@ -90,7 +130,8 @@
 	.prose-bits strong { font-weight: 600; }
 
 	/* Syntax: weight and grey do the work, so the render-state colours stand out. */
-	.code { font-family: var(--font-mono); font-size: 12.75px; line-height: 1.65; tab-size: 4; color: var(--fg); }
+	.site h2 { letter-spacing: -0.035em; }
+	.entry { scroll-margin-top: calc(var(--sticky-h, 110px) + 16px); }
 	.t-keyword { color: var(--muted); }
 	.t-comment { color: var(--muted); font-style: italic; }
 	.t-function { font-weight: 600; }
@@ -101,7 +142,7 @@
 	.s-dynamic { color: var(--dynamic); font-weight: 500; }
 
 	/* Hairline frame with a registration mark on each corner */
-	.framed { position: relative; border: 1px solid var(--line); }
+	.framed { position: relative; border: 1px solid var(--rule); }
 	.framed::before, .framed::after {
 		content: ''; position: absolute; width: 13px; height: 13px; pointer-events: none;
 		background: linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat, linear-gradient(var(--muted), var(--muted)) center / 100% 1px no-repeat;
@@ -117,6 +158,6 @@
 .is-cached { --s: var(--cached); --s-bg: var(--cached-bg); }
 .is-dynamic { --s: var(--dynamic); --s-bg: var(--dynamic-bg); border-style: dashed; }
 
-.cache-range { appearance: none; height: 6px; border-radius: 3px; background: var(--line); }
+.cache-range { appearance: none; height: 6px; border-radius: 3px; background: var(--rule); }
 .cache-range::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--fg); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--fg); cursor: grab; }
 .cache-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--fg); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--fg); cursor: grab; }

@@ -11,7 +11,7 @@
 <ol class="grid gap-1.5">
 	{#each layers as l (l.name)}
 		{@const strong = l.verdict === 'Always'}
-		<li class="grid gap-x-4 gap-y-0.5 border px-4 py-2.5 sm:grid-cols-[120px_150px_minmax(0,1fr)] {strong ? 'border-fg bg-fg text-page' : 'border-line'}">
+		<li class="grid gap-x-4 gap-y-0.5 border px-4 py-2.5 sm:grid-cols-[120px_150px_minmax(0,1fr)] {strong ? 'border-fg bg-fg text-page' : 'border-rule'}">
 			<code class="font-mono text-[13px] font-medium">{l.name}</code>
 			<span class="font-medium">{l.verdict}</span>
 			<span class={strong ? 'opacity-80' : 'text-muted'}>{l.why}</span>

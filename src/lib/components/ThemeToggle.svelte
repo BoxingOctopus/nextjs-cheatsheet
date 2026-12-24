@@ -1,19 +1,37 @@
 <script lang="ts">
-	import { Button } from 'flowbite-svelte';
-	import { Moon, Sun } from '@lucide/svelte';
+	import { onMount } from 'svelte';
+	import { Sun, Moon } from '@lucide/svelte';
+
+	// Follows the system setting until the user picks a theme; the choice is then remembered.
+	let theme = $state<'light' | 'dark'>('light');
+
+	onMount(() => {
+		const media = window.matchMedia('(prefers-color-scheme: dark)');
+		const saved = document.documentElement.dataset.theme;
+		theme = saved === 'light' || saved === 'dark' ? saved : media.matches ? 'dark' : 'light';
+
+		const onSystemChange = (e: MediaQueryListEvent) => {
+			if (!document.documentElement.dataset.theme) theme = e.matches ? 'dark' : 'light';
+		};
+		media.addEventListener('change', onSystemChange);
+		return () => media.removeEventListener('change', onSystemChange);
+	});
 
 	function toggle() {
-		const dark = document.documentElement.classList.toggle('dark');
+		theme = theme === 'dark' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = theme;
 		try {
-			localStorage.setItem('theme', dark ? 'dark' : 'light');
+			localStorage.setItem('theme', theme);
 		} catch {
-			// Storage blocked: the toggle still works for this visit.
+			// Storage blocked (private mode etc.): the toggle still works for this page view.
 		}
 	}
+
+	const label = $derived(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 </script>
 
-<!-- Both icons render and CSS picks one, so it's right before hydration. -->
-<Button color="alternative" size="xs" class="size-9 border-0 bg-transparent p-0 text-fg dark:bg-transparent" onclick={toggle} aria-label="Switch between light and dark" title="Light / dark">
-	<Sun size={16} class="hidden dark:block" aria-hidden="true" />
-	<Moon size={16} class="dark:hidden" aria-hidden="true" />
-</Button>
+<!-- Both icons render; the dark: variant picks one from the page theme, so it's right before hydration. -->
+<button type="button" class="icon-btn" onclick={toggle} aria-label={label} title={label}>
+	<Sun size={18} aria-hidden="true" class="hidden dark:block" />
+	<Moon size={18} aria-hidden="true" class="block dark:hidden" />
+</button>

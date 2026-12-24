@@ -7,7 +7,7 @@
 
 <Seo title="Next.js cheat sheet" description="An unofficial Next.js 16 cheat sheet: routing, Server Components, Server Actions, caching and metadata, with code you can copy." />
 
-<header class="mx-auto grid max-w-[1320px] items-center gap-x-14 gap-y-10 px-4 pt-12 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
+<header class="wrap grid items-center gap-x-14 gap-y-10 pt-12 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
 	<div>
 		<p class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted">
 			An unofficial cheat sheet for

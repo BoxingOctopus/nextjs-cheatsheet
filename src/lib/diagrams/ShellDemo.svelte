@@ -39,7 +39,7 @@
 </script>
 
 <figure class="framed bg-surface" aria-label="Demo: a shop page loading. With a static shell, the header and products show at once and only the cart waits. Without one, the whole page waits for the cart.">
-	<div class="flex flex-wrap items-center justify-between gap-2 border-b border-line p-3">
+	<div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule p-3">
 		<ButtonGroup size="sm">
 			<Button size="xs" color={shell ? 'primary' : 'alternative'} class={shell ? 'bg-fg text-page dark:bg-fg dark:text-page' : ''} aria-pressed={shell} onclick={() => play(true)}>With a shell</Button>
 			<Button size="xs" color={shell ? 'alternative' : 'primary'} class={shell ? '' : 'bg-fg text-page dark:bg-fg dark:text-page'} aria-pressed={!shell} onclick={() => play(false)}>Without</Button>
@@ -64,12 +64,12 @@
 		</div>
 	</div>
 
-	<div class="grid gap-1.5 border-t border-line p-3 text-[13px]" aria-hidden="true">
+	<div class="grid gap-1.5 border-t border-rule p-3 text-[13px]" aria-hidden="true">
 		{#each parts as p (p.id)}
 			<div class="grid grid-cols-[62px_1fr] items-center gap-3 sm:grid-cols-[62px_160px_1fr]">
 				<span class="font-medium" style:color="var(--{p.id})">{p.label}</span>
 				<span class="hidden text-muted sm:block">{p.what}</span>
-				<span class="relative h-1.5 overflow-hidden bg-line">
+				<span class="relative h-1.5 overflow-hidden bg-rule">
 					<span class="absolute inset-y-0 left-0" style:background="var(--{p.id})" style:width="{(Math.min(t, p.at) / END) * 100}%"></span>
 				</span>
 			</div>
@@ -80,5 +80,5 @@
 <style>
 	.slot { min-width: 0; overflow: hidden; }
 	.empty { border: 1px solid transparent; }
-	.waiting { border: 1px dashed var(--line); }
+	.waiting { border: 1px dashed var(--rule); }
 </style>

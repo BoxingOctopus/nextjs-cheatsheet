@@ -10,7 +10,7 @@
 
 {#snippet layer(i: number)}
 	{#if i < layers.length}
-		<div class="border border-line p-2 sm:p-3">
+		<div class="border border-rule p-2 sm:p-3">
 			<div class="flex flex-wrap justify-between gap-x-4 pb-2 text-[13px]"><code class="font-mono font-medium">{layers[i][0]}</code><span class="text-muted">{layers[i][1]}</span></div>
 			{@render layer(i + 1)}
 		</div>

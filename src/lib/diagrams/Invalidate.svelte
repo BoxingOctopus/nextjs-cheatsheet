@@ -7,7 +7,7 @@
 	];
 </script>
 
-<dl class="grid gap-px border border-line bg-line sm:grid-cols-2">
+<dl class="grid gap-px border border-rule bg-rule sm:grid-cols-2">
 	{#each ways as w (w.api)}
 		<div class="bg-surface p-4">
 			<dt><code class="font-mono text-[13px] font-semibold">{w.api}</code></dt>
