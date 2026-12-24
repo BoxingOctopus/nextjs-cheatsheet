@@ -45,3 +45,9 @@ On Vercel, import the repo and leave the settings alone. Canonical links, share 
 Vercel's [brand guidelines](https://vercel.com/geist/brands) ask that its marks, including "Next.js", stay out of domain names, so pick a domain without it.
 
 Next.js and related marks are trademarks of Vercel, Inc. or its affiliates in the US and other countries. This project isn't affiliated with or endorsed by Vercel.
+
+## License
+
+[![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+[A Boxing Octopus Creative Project](https://boxingoctop.us), licensed under [CC BY-NC-SA 4.0](LICENSE). That doesn't cover the Next.js logo or the Creative Commons badge, which belong to their owners.
