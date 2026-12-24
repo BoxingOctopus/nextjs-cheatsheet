@@ -48,7 +48,7 @@
 				<p>
 					<a href="https://boxingoctop.us">A Boxing Octopus Creative Project</a>. Licensed under
 					<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>.
-					<a href="https://github.com/BoxingOctopus/nextjs-cheatsheet/blob/main/LICENSE-MIT">Code samples: MIT</a>.
+					<a href="/LICENSE-MIT.txt">Code samples: MIT</a>.
 				</p>
 			</div>
 			<p>Checked against Next.js {nextVersion}. The full story is in the <a href="https://nextjs.org/docs">official docs</a>.</p>
