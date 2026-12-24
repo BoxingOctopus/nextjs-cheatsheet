@@ -11,7 +11,7 @@
 	];
 </script>
 
-<ol class="grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:grid-cols-4">
+<ol class="grid grid-cols-2 gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-4">
 	{#each steps as [name, where], i (name)}
 		<li class="p-3 {name === 'Proxy' ? 'bg-fg text-page' : 'bg-surface'}">
 			<span class="font-mono text-xs opacity-65">{i + 1}</span>

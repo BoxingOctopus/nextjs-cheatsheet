@@ -12,7 +12,7 @@
 				<tr>
 					<td class="pr-4 whitespace-nowrap sm:pr-6">
 						<span class="flex items-center">
-							{#each { length: row.depth } as _, d (d)}<span class="shrink-0 mr-2.5 ml-1.5 inline-block h-8 w-px bg-line" aria-hidden="true"></span>{/each}
+							{#each { length: row.depth } as _, d (d)}<span class="shrink-0 mr-2.5 ml-1.5 inline-block h-8 w-px bg-rule" aria-hidden="true"></span>{/each}
 							<span class={row.name.endsWith('/') ? 'text-muted' : 'font-medium'}>{row.name}</span>
 						</span>
 					</td>

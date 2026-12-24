@@ -24,8 +24,8 @@
 		<text x="328" y="203" font-size="12" fill="var(--muted)">import</text>
 		{#each nodes as n (n.name)}
 			<rect x={n.x} y={n.y} width={W} height={H} rx="6" fill={n.client ? 'var(--fg)' : 'var(--surface)'} stroke="var(--fg)" />
-			<text x={mid(n)} y={n.y + 22} text-anchor="middle" font-size="13" font-weight="600" font-family="var(--font-mono)" fill={n.client ? 'var(--page)' : 'var(--fg)'}>{n.name}</text>
-			<text x={mid(n)} y={n.y + 40} text-anchor="middle" font-size="12" fill={n.client ? 'var(--page)' : 'var(--muted)'}>{n.note}</text>
+			<text x={mid(n)} y={n.y + 22} text-anchor="middle" font-size="13" font-weight="600" font-family="var(--font-mono)" fill={n.client ? 'var(--bg)' : 'var(--fg)'}>{n.name}</text>
+			<text x={mid(n)} y={n.y + 40} text-anchor="middle" font-size="12" fill={n.client ? 'var(--bg)' : 'var(--muted)'}>{n.note}</text>
 		{/each}
 	</svg>
 </div>

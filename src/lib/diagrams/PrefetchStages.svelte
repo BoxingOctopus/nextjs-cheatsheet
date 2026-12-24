@@ -8,7 +8,7 @@
 
 <ol class="grid gap-3 md:grid-cols-3 md:gap-0">
 	{#each stages as s, i (s.name)}
-		<li class="relative border border-line p-4 md:not-first:border-l-0" style:background="color-mix(in srgb, var(--fg) {i * 4}%, var(--surface))">
+		<li class="relative border border-rule p-4 md:not-first:border-l-0" style:background="color-mix(in srgb, var(--fg) {i * 4}%, var(--surface))">
 			<p class="font-semibold">{i + 1}. {s.name}</p>
 			<code class="mt-1 block font-mono text-xs text-muted">{s.link}</code>
 			<p class="mt-3 text-[13.5px]">{s.loads}</p>

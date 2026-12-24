@@ -21,7 +21,7 @@
 <Range id="cache-age" min={0} max={100} bind:value={at} class="cache-range mt-4 w-full" aria-valuetext="{time}: {zones[zone].name}" />
 <div class="mt-3 grid grid-cols-3 text-xs sm:text-[13px]">
 	{#each zones as z, i (z.name)}
-		<div class="border-t-4 pt-2 pr-2 {i === zone ? 'border-cached font-medium' : 'border-line text-muted'}">{z.name}</div>
+		<div class="border-t-4 pt-2 pr-2 {i === zone ? 'border-cached font-medium' : 'border-rule text-muted'}">{z.name}</div>
 	{/each}
 </div>
 <p class="mt-4 min-h-12 text-base" aria-live="polite">{zones[zone].what}</p>

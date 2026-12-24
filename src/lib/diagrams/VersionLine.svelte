@@ -10,7 +10,7 @@
 
 <ol class="grid gap-x-3 gap-y-4 sm:grid-cols-5">
 	{#each stops as s (s.v)}
-		<li class="border-t-4 pt-3 {s.now ? 'border-fg' : s.later ? 'border-dashed border-line' : 'border-line'}">
+		<li class="border-t-4 pt-3 {s.now ? 'border-fg' : s.later ? 'border-dashed border-rule' : 'border-rule'}">
 			<p class="text-xl font-semibold tracking-tight">{s.v}</p>
 			<p class="text-xs text-muted">{s.when}</p>
 			<p class="mt-1 text-[13px]">{s.what}</p>

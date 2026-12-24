@@ -7,12 +7,11 @@
 		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		<script>
-			// Apply the saved or system theme before first paint, so the page doesn't flash.
+			// Apply a saved light/dark choice before first paint so the page doesn't flash.
 			try {
 				var t = localStorage.getItem('theme');
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
 			} catch (e) {}
-			if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-			document.documentElement.classList.toggle('dark', t === 'dark');
 		</script>
 		%sveltekit.head%
 	</head>
