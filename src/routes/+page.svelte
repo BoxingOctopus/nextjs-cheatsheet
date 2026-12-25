@@ -21,4 +21,4 @@
 	<ShellDemo />
 </header>
 
-<Sheet {sections} placeholder="Filter: redirect, cookies, Image…" />
+<Sheet {sections} placeholder="Filter: redirect, cookies, Image…" home />
