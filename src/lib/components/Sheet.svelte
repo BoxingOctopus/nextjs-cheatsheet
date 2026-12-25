@@ -1,15 +1,17 @@
 <!-- A page of the cheat sheet: filter, section list, and every section with its entries. -->
 <script lang="ts">
 	import { Button } from 'flowbite-svelte';
+	import { about } from '#lib/about.ts';
 	import { searchText, type Section } from '#lib/content.ts';
 	import Diagram from '#lib/diagrams/Diagram.svelte';
+	import About from './About.svelte';
 	import CodeBlock from './CodeBlock.svelte';
 	import DataTable from './DataTable.svelte';
 	import Note from './Note.svelte';
 	import StateTag from './StateTag.svelte';
 	import StickyBar from './StickyBar.svelte';
 
-	let { sections, placeholder }: { sections: Section[]; placeholder: string } = $props();
+	let { sections, placeholder, home = false }: { sections: Section[]; placeholder: string; home?: boolean } = $props();
 
 	let query = $state('');
 
@@ -25,9 +27,15 @@
 	const count = $derived(shown.reduce((n, s) => n + s.entries.length, 0));
 </script>
 
-<StickyBar bind:query {placeholder} links={shown} count={`${count} ${count === 1 ? 'entry' : 'entries'}`} />
+<StickyBar bind:query {placeholder} links={home && !words.length ? [{ id: 'what-and-why', title: 'What & Why' }, ...shown] : shown} count={`${count} ${count === 1 ? 'entry' : 'entries'}`} />
 
 <div class="wrap">
+	{#if home && !words.length}
+		<section id="what-and-why" class="section" aria-labelledby="what-and-why-title">
+			<h2 id="what-and-why-title">{about.title}</h2>
+			<About />
+		</section>
+	{/if}
 	{#each shown as s (s.id)}
 		<section id={s.id} class="section" aria-labelledby="{s.id}-title">
 			<h2 id="{s.id}-title">{s.title}</h2>
